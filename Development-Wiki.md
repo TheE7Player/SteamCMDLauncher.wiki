@@ -1,14 +1,17 @@
 
 ## Developement Wiki
 _Guide is accurate as of update: Alpha v0.1_
-
+> It is recommend to use `LiteDB Studio` to look at the `data.db` encase of a fault in the database, you can install the program [here](https://github.com/mbdavid/LiteDB.Studio).
 ***
 ### Sections
-* [Components](#Components)
+* [Components](#components)
 	* [ISettingConstruct](#depth-look-into-isettingconstruct-interface)
 	* [ISettingControl](#depth-look-into-isettingcontrol-interface)
-* [Configurations](#Configurations)
-* [Notes](#Notes)
+	* [Views](#views)
+* [Configurations](#configurations)
+	*  [Creating Configuration File](#creating-configuration-file)
+	*  [Creating Configuration File Language](#creating-configuration-file-language)
+* [Notes](#notes)
 
 # Components
 The program is built *loosely*, a little bit of **MVVM** and **Standardised layouts**.
@@ -28,6 +31,7 @@ Contains:
 |GameSettingManager.cs|Main manager controller to handle dynamic controls|
 |ServerAliasValidation.cs|Used for TextBox Validation - Designed for `ServerView.xaml`|
 |SteamCMD.cs|Handles the logic to run, install or update game using `steamcmd.exe`|
+|Config.cs|Handles the overall logic of `Caching` and storing to the `Database`|
 
 ### UIComponents Folder
 Contains:
@@ -49,7 +53,7 @@ In the folder/namespace "GameSettingComponent" contains:
 |GSInput.cs|Dynamic control of TextBox|
 |GSPass.cs|Dynamic control of PasswordBox|
 > The objects inheritor/user will inherit `ISettingControl`, which helps the initialisation of these controls 
-
+***
 ### Depth look into `ISettingConstruct` Interface
 The interface/contract ensures that the following properties and methods are implemented for each object:
 
@@ -99,8 +103,58 @@ The interface/contract ensures that the following properties and methods are imp
  - `double` : `Width`
      - Optional
      - Assigns the controls width if supported by the control type, most controls are auto-sized by default
-
+***
+## Views
+As of `Alpha 0.1`, the program contains 5 (4) views:
+- `App.xaml`
+	- Although not a view, contains the `EntryPoint` of the program, if the user holds `RIGHT SHIFT` while booting the program - the `extra.xaml` view will appear with options to delete, clear program files it uses for caching.
+- `extra.xaml`
+	- This window will show options to the user that are possible to do with Caching. This can be the details of server location, steamexe location, server aliases and server loggings (When server started, ended etc)
+- `main_view.xaml`
+	- The main view of the application if the user already has servers assigned and ready to go. From here the user can select a server to manage, or add a new one from this window.
+- `ServerView.xaml`
+	- This is the Server View - where the user can assign their aliases for them to remember what the server will be used for. From here they can update or validate their files, change some arguments and able to save or load configs they made.
+- `setup.xaml`
+	- This window is the used for selecting the steamexe location or new server. This will be the main window if the user boots the program for the first time. If steamexe is allocated, the user doesn't need to reallocate the location if they want to add another server in the future. From here, they can use to select an already installed server folder or choose from 59 available games to install the dedicated server for. In **4 clicks**, your already installing a **new dedicated server**! 
 
 # Configurations
+## Creating Configuration File
+In order to support a game, its important to follow the structure provided to avoid any issues.
 
+The `JSON` file will require the following naming convention:
+game_setting_[app_id].json
+
+And its language support file:
+game_setting_[app_id]_[Lang(2)].json ( Where lang is only 2 characters max: `en`, `fr` etc )
+
+Here are the following rules:
+
+It's recommend to create a `setup` key-pair, as this instructs the program to find the correct exe to run, as well as supporting any extra arguments that the user doesn't need to worry about.
+
+  ```json
+  {
+	"setup": {
+    "target": "<insert your exe to run here, relative pathing only!>",
+    "precommands": "<insert any arguments here to used first before the other arguments>"
+    }
+}
+  ```
+
+Lets use the already created config for `Counter Strike: Global Offsensive` as an example:
+```json
+"setup": {
+    "target": "srcds.exe",
+    "precommands": "-game csgo -console"
+},
+```
+
+Comments are supported but please do not use them inside objects as this may confuse the parser, keep comments as first character of the line!
+
+
+
+## Creating Configuration File Language
+For now, only `English` (en) suffix detection is available, this will soon be supported!
 # Notes 
+For now they are no extra notes to consider, take time to analyses what each section does to take full advantage of what this program has to offer.
+
+If you have experience with `.Net Core` for `Linux` or `Mac OS`, much help with `contributions` will be apricated and rightfully credited. 
