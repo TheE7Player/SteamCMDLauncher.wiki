@@ -9,4 +9,5 @@ Here are all things you can do with `alpha v0.1`:
 * Reset or clean out the cache that stores all the information
 
 If you want to learn the program - Click [Here](https://github.com/TheE7Player/SteamCMDLauncher/wiki/Tutorial).
-Or If you want to learn the inside or help out - Read [Here](https://github.com/TheE7Player/SteamCMDLauncher/wiki/Dev).
+
+Or If you want to learn the inside or help out - Read [Here](https://github.com/TheE7Player/SteamCMDLauncher/wiki/Development-Wiki).
