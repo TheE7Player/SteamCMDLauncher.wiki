@@ -55,20 +55,48 @@ The interface/contract ensures that the following properties and methods are imp
 	 - It is important that each dynamic control can access its meta-data which is stored into the GSC object - Look into `ISettingControl` to see what default values are _also_ required.
  - `Control` : `GetCmponent()`
 	 - A function which returns a `Control` type - just like `TextBox`, `CheckBox`, `StackPanel` etc - to show to the UI - used from GSM (GameSettingManager) to construct each object to display
- - `void`:`Discard()`
+ - `void` : `Discard()`
 	 - Method which just deference's the `self` property for `GCC` to collect the recycled object
-  - `string`:`GetParam()`
+  - `string` : `GetParam()`
 	 - Returns back a string of the param it handles
- - `bool`:`IsEmpty`
+ - `bool` : `IsEmpty`
 	 - Returns true if the component was never assigned or changed
 	 - Always returns `false` on controls where there are only 2 states or value cannot be manually changed
- - `string`:`SaveValue`
+ - `string` : `SaveValue`
 	 - Returns the stored value of the control to save to a configuration of the users choice
 	 - Returns `string.Empty` if the control is still on default value (not changed)
 	 - Returns `Base64` protected string if control is `GSPass`
- - `void`:`LoadValue`
+ - `void` : `LoadValue`
 	 - Loads the config value to the actual control
 	 - Decrypts `Base64` string to protected password control
+
+### Depth look into `ISettingControl` Interface
+The interface/contract ensures that the following properties and methods are implemented for each object:
+ - `string` : `Heading`
+	 - **Required/Suggested**
+     - The control description - as TextBlock - which is already presented to the left side
+     - With localisation, this will be presented with `#` prefix and translated if supported
+ - `string` : `Hint`
+     - Optional
+     - A button on the far right of the control will appear, once clicked a message stating what the control does will be shown to the UI
+     - With localisation, this will be presented with `#` prefix and translated if supported
+ - `string` : `Command`
+    - **Required/Suggested**
+     - Contains the parameter to generate once the server runs the application
+     - Requires `command` and `command_prefix` in game configuration file to function properly 
+ - `string` : `defaultValue`
+    - Optional
+     - Sets the default value (if used) to the control
+ - `string` : `PlaceHolder`
+     - Optional
+     - Sets a Placeholder in `GSInput` only, this will be grey highlight text if the `GSInput` has no text assigned
+     - With localisation, this will be presented with `#` prefix and translated if supported
+ - `bool` : `canBeBlank`
+     - Optional
+     - If the control requires an input, this will throw an error if left blank if the user attempts to run without this being assigned/change
+ - `double` : `Width`
+     - Optional
+     - Assigns the controls width if supported by the control type, most controls are auto-sized by default
 
 
 # Configurations
