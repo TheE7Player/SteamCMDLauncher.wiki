@@ -1,0 +1,10 @@
+## Welcome to the SteamCMDLauncher wiki!
+
+Here are all things you can do with `alpha v0.1`:
+* Select or Install a game server (Anonymous Install Only)
+* Name the server with your own aliases
+* Save or Load your configurations
+* Updating, Verifying and Starting your server has never been easier with this tool
+* Dynamically change or suit the configurable options without re-compiling the application
+* Reset or clean out the cache that stores all the information
+
