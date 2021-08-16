@@ -156,27 +156,191 @@ Start with a Hashtag (#) prefix to allow the program to translate this into othe
 Consider the following:
 ```json
 "#General": {
-	"Server_Name": {...},
-	"Password_SVR": {...},
-	"Auth_Token": {...},
-	"Server_VAC": {...},
+	"Server_Name": {},
+	"Password_SVR": {},
+	"Auth_Token": {},
+	"Server_VAC": {},
 }
 ```
 This would create a tab called "General" - remember, this will be translated due to # prefix to the users own language - with 4 available controls with named aliases. These aliases don't require any prefix as these help the configuration file know what to call the control when saving or loading them.
 
-We then have another Tab we can create: "Misc":
+We then have another Tab we can create, "Misc":
 ```json
 "#Misc": {
-	"Server_Map": {...},
-	"Server_GameMode": {...},
-	"Max-Players": {...},
-	"Server_Tick": {...},
-	"Server_Lan": {...},
+	"Server_Map": {},
+	"Server_GameMode": {},
+	"Max-Players": {},
+	"Server_Tick": {},
+	"Server_Lan": {},
 }
 ```
-Based on the given information, it creates a new tab for the user to customise what the server should go in terms of what map to load, how many players can join the server, what tickrate the server should run at etc.
+Based on the given information, it creates a new tab for the user to customise what the server should go in terms of what map to load, how many players can join the server, what tick rate the server should run at etc.
 
-Thats all for terms of creating `Dynamic Tab`'s, but we haven't went over the controls!
+That's all in terms for creating `Dynamic Tab`'s, but we haven't went over the controls!
+
+For now, lets just go over one control to get the hang of things:
+```json
+"Server_Name": {
+  "text": "#Server_Name",
+  "type": "input",
+  "can_leave_blank": true,
+  "placeholder": "Counter-Strike: Global Offsensive",
+  "width": 300,
+  "command": "hostname \"$\"",
+  "command_prefix": "-"
+},
+```
+So we have a control of an alias called "Server_Name". This will let the configuration file know what its called to save or load for the user later on.
+
+So the text attribute contains what the label of the control is. In this case, it relies on the language file to get the text (due to the hashtag (#) prefix)... lets see what that is:
+
+```json
+// game_setting_740_en.json
+"#General": "General",
+"#Misc": "Misc",
+"#Server_Name": "Server Name", // <-- This is what the label's value will be!
+"#Is_128_Tick": "Is 128 Tick",
+"#Is_128_Tick_Hint": "If true, it will run the server on 128 tick - 64 tick if unchecked.",
+``` 
+Everything here seems simple, we know its output type, its width - but what about the `command` and `command_prefix`?
+
+Good scripted question! This helps the program to know what the command should be, you may use it without the `command_prefix`	attribute, but it makes it slightly more manageable.
+
+What about the `$` sign?
+Another interesting scripted question. This dollar sign symbol instructs the program to replace it with the value of the control.
+
+So in this case, it means it will replace the text in the quotes to whatever the user inserts into the program.
+So `hostname \"$\"` if the user inserts "cool-server" will produce the following argument on launched: 
+```-hostname "cool-server"```.
+
+> Note that `\"` translates `"` in text, this is due to `JSON` using these quotes to represent a string
+
+If the user leaves this field blank - `can_leave_blank` is `true` in this case - this command will not be added to the final argument list once the user runs the server.
+***
+Cool - what other `type`'s are their?
+For now (Alpha 0.1) there are 4 controls available:
+"input", "pass", "check" and  "combo"
+***
+## "pass" control
+This is a creditional-sensitive control, which hides the user input from plain characters. This is necessary for security reasons, such as protecting your `Authorisation Token` to run the server, or its `Password`.
+
+If `can_leave_blank` field is used for this control, it will generate a save random password to ensure no one can access your server without permission! For now this is forced, but may be relaxed in later versions.
+
+## "check" control
+This is a CheckBox in plain-sight.
+
+The "check" control supports `ignore wildcards` to ignore states if the command is only needed for one state. Consider the following:
+```json
+"Server_Vac": {
+  "text": "#Is_Vac",
+  "type": "check",
+  "default": true,
+  "hint": "#Is_Vac_Hint",
+  "returns": "insecure, _",
+  "command": "$",
+  "command_prefix": "-"
+}
+```
+Using the `returns` attribute, returns values based on if its checked or not.
+
+> 'returns' uses notation: " false ,  true " with possible wildcard "_"
+
+So when the user runs the program, the argument is only added to the final list if the checkbox is not checked. If the user wants to make the server secure, the argument is ignored as the game has it in secure mode.
+
+Another example of "check" controls "returns" property:
+```json
+"Server_Tick": {
+  "text": "#Is_128_Tick",
+  "type": "check",
+  "default": false,
+  "hint": "#Is_128_Tick_Hint",
+  "returns": "64, 128",
+  "command": "tickrate $",
+  "command_prefix": "-"
+},
+```
+So if the user has this checkbox not checked (false) then it will produce `-tickrate 64`, if true will instead produce  `-tickrate 128`. Remember left side is the `false` value and right side being `true` value.
+
+## "combo" control
+This control is more complex due to what it has to offer.
+
+Lets look at the first attribute available called `combo-struct`:
+```json
+"Server_GameMode": {
+  "text": "#SVR_GameMode",
+  "type": "combo",
+  "default": "Casual",
+  "combo-strict": {
+    "Casual": "game_type 0 +game_mode 0",
+    "Competitve": "game_type 0 +game_mode 1",
+    "Wingman": "game_type 0 +game_mode 2",
+    "Weapon Expert": "game_type 0 +game_mode 3",
+    "Arms Race": "game_type 1 +game_mode 0",
+    "Demolition": "game_type 1 +game_mode 1",
+    "Deathmatch": "game_type 1 +game_mode 2",
+    "Danger Zone": "game_type 6 +game_mode 0"
+  },
+  "command": "$",
+  "command_prefix": "+"
+},
+```
+`combo-strict` tells the dynamic control to force the following elements into the list with its required values.
+
+Each "key" is what is shown to the user with each "value" being the corresponding command to use.
+
+This goes along side the `command` attribute, which makes selecting a game mode more easier for the user - as they don't need to remember the following numbers from above!
+
+Note that the `command` attribute is only just the symbol, this is so we only get the command.
+***
+Lets now looking into ranges with `combo-range`:
+```json
+"Max-Players": {
+  "text": "#MaxP",
+  "type": "combo",
+  "default": "1",
+  "combo-range": "1-50",
+  "command": "maxplayers_override $",
+  "command_prefix": "-"
+},
+```
+Its important to ensure that styling for `combo-range` is exact.
+> styling rule consists of: ( Lowest Number ) - ( Highest number )
+
+So if you wanted a range of 1 to 10, you'd use: `"combo-range": "1-10"`.
+The range only supports numbers, using string or any other type may crash the program - hurray!
+***
+Lets look into the most advanced feature available currently: `carry-dir` with `combo-target`
+
+These 2 attributes instructs the program that we require to read specific files from the server folder.
+
+Consider the following:
+```json
+"Server_Map": {
+  "text": "#Svr-Map",
+  "type": "combo",
+  "can_leave_blank": false,
+  "carry-dir": true,
+  "combo-target": "\\csgo\\maps;*.bsp",
+  "hint": "#Svr-Map-Hint",
+  "command": "map \"$\"",
+  "command_prefix": "-"
+},
+```
+This key-pair looks into the `maps` folder inside `csgo`.
+
+For now, it only supports `one-way directory` and `single file filtering` - more support will be available in later builds.
+
+> Styling consists of: [folder];*.[file-extension]
+> Also note "\\\\" is important as this is how the program links directories!
+
+So lets say, we want to load workshop maps only - we'll change it to this instead:
+```json
+"combo-target": "\\csgo\\maps\\workshop;*.bsp"
+```
+As of now, the program doesn't support without file extension filtering - this may break as this isn't intended.
+> Ensure that the end of the folder path doesn't contain double backslashes
+
+ 
 
 ## Creating Configuration File Language
 For now, only `English` (en) suffix detection is available, this will soon be supported!
