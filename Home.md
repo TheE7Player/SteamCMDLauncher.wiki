@@ -8,3 +8,4 @@ Here are all things you can do with `alpha v0.1`:
 * Dynamically change or suit the configurable options without re-compiling the application
 * Reset or clean out the cache that stores all the information
 
+If you want to learn the program - Click [here]().
