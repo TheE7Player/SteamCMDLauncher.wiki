@@ -150,7 +150,33 @@ Lets use the already created config for `Counter Strike: Global Offsensive` as a
 
 Comments are supported but please do not use them inside objects as this may confuse the parser, keep comments as first character of the line!
 
+Each section (key-pair) after this (setup) key-pair will be dynamically created into a `Tab`.
 
+Start with a Hashtag (#) prefix to allow the program to translate this into other languages.
+Consider the following:
+```json
+"#General": {
+	"Server_Name": {...},
+	"Password_SVR": {...},
+	"Auth_Token": {...},
+	"Server_VAC": {...},
+}
+```
+This would create a tab called "General" - remember, this will be translated due to # prefix to the users own language - with 4 available controls with named aliases. These aliases don't require any prefix as these help the configuration file know what to call the control when saving or loading them.
+
+We then have another Tab we can create: "Misc":
+```json
+"#Misc": {
+	"Server_Map": {...},
+	"Server_GameMode": {...},
+	"Max-Players": {...},
+	"Server_Tick": {...},
+	"Server_Lan": {...},
+}
+```
+Based on the given information, it creates a new tab for the user to customise what the server should go in terms of what map to load, how many players can join the server, what tickrate the server should run at etc.
+
+Thats all for terms of creating `Dynamic Tab`'s, but we haven't went over the controls!
 
 ## Creating Configuration File Language
 For now, only `English` (en) suffix detection is available, this will soon be supported!
