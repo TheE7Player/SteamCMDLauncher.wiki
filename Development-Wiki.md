@@ -5,6 +5,8 @@ _Guide is accurate as of update: Alpha v0.1_
 ***
 ### Sections
 * [Components](#Components)
+	* [ISettingConstruct](#depth-look-into-isettingconstruct-interface)
+	* [ISettingControl](#depth-look-into-isettingcontrol-interface)
 * [Configurations](#Configurations)
 * [Notes](#Notes)
 
@@ -83,7 +85,7 @@ The interface/contract ensures that the following properties and methods are imp
  - `string` : `Command`
     - **Required/Suggested**
      - Contains the parameter to generate once the server runs the application
-     - Requires `command` and `command_prefix` in game configuration file to function properly 
+     - **Requires `command` and `command_prefix` in game configuration file to function properly** 
  - `string` : `defaultValue`
     - Optional
      - Sets the default value (if used) to the control
