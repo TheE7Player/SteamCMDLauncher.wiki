@@ -48,6 +48,29 @@ In the folder/namespace "GameSettingComponent" contains:
 |GSPass.cs|Dynamic control of PasswordBox|
 > The objects inheritor/user will inherit `ISettingControl`, which helps the initialisation of these controls 
 
+### Depth look into `ISettingConstruct` Interface
+The interface/contract ensures that the following properties and methods are implemented for each object:
+
+ - `GameSettingControl` : `self`
+	 - It is important that each dynamic control can access its meta-data which is stored into the GSC object - Look into `ISettingControl` to see what default values are _also_ required.
+ - `Control` : `GetCmponent()`
+	 - A function which returns a `Control` type - just like `TextBox`, `CheckBox`, `StackPanel` etc - to show to the UI - used from GSM (GameSettingManager) to construct each object to display
+ - `void`:`Discard()`
+	 - Method which just deference's the `self` property for `GCC` to collect the recycled object
+  - `string`:`GetParam()`
+	 - Returns back a string of the param it handles
+ - `bool`:`IsEmpty`
+	 - Returns true if the component was never assigned or changed
+	 - Always returns `false` on controls where there are only 2 states or value cannot be manually changed
+ - `string`:`SaveValue`
+	 - Returns the stored value of the control to save to a configuration of the users choice
+	 - Returns `string.Empty` if the control is still on default value (not changed)
+	 - Returns `Base64` protected string if control is `GSPass`
+ - `void`:`LoadValue`
+	 - Loads the config value to the actual control
+	 - Decrypts `Base64` string to protected password control
+
+
 # Configurations
 
 # Notes 
