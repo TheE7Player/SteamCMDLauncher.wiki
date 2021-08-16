@@ -38,12 +38,15 @@ Contains:
 |ServerCard.cs|UI Card that almost acts like a Bootstrap Card (MaterialDesign)|
 
 In the folder/namespace "GameSettingComponent" contains:
+> All Dynamic Controls inherit `ISettingConstruct`
+
 |File|Goal/Logic  |
 |--|--|
 |GSCheck.cs|Dynamic control of CheckBox|
 |GSCombo.cs|Dynamic control of ComboBox|
 |GSInput.cs|Dynamic control of TextBox|
 |GSPass.cs|Dynamic control of PasswordBox|
+> The objects inheritor/user will inherit `ISettingControl`, which helps the initialisation of these controls 
 
 # Configurations
 
