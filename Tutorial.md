@@ -105,7 +105,7 @@ Once you press "View" button on the `Server Card`, you'll be presented with the 
   
   - This remove button lets you remove the server information, this doesn't delete the files if so.
   
-  - > Due to security and reability, the program is not premitted to perform delete operations on server objects.
+  - > Due to security and readability issues, the program is not permitted to perform delete operations on server objects.
 
 - 4 - Server Settings Box
   
@@ -133,11 +133,11 @@ Once you press "View" button on the `Server Card`, you'll be presented with the 
 
 - 9 - Save Settings Button
   
-  - This button asks for you the name the configuartion file and stores it safely in the `configs` file near the executable path. Any fields that contain sensastive information will be encrypted by default. Only the machine that creates the configuration will be able to decrypt the file without issues.
+  - This button asks for you the name the configuration file and stores it safely in the `configs` file near the executable path. Any fields that contain sensitive information will be encrypted by default. Only the machine that creates the configuration will be able to decrypt the file without issues.
 
 - 10 - Load Settings Button
   
-  - If you have saved a config before, you can easily load in the configuartion from the already provided `configs` folder, or anywhere else if you have moved it since creating the file.
+  - If you have saved a config before, you can easily load in the configuration from the already provided `configs` folder, or anywhere else if you have moved it since creating the file.
 
 ***
 
