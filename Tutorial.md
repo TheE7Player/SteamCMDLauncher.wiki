@@ -78,3 +78,9 @@ From the numbers:
   
   - This button will show a new window based on the `Server Card` you selected.
   - Clicking this button when the link is broken will result in a prompt stating the operation is invalid.
+
+
+
+## Server View
+
+todo
