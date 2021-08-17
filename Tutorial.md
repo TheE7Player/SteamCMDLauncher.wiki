@@ -79,8 +79,66 @@ From the numbers:
   - This button will show a new window based on the `Server Card` you selected.
   - Clicking this button when the link is broken will result in a prompt stating the operation is invalid.
 
-
-
 ## Server View
 
-todo
+> Some games are not support by the program, please provide them if you know the available commands - Here is the message that shows for an unsupported run:
+> 
+> ![](https://raw.githubusercontent.com/wiki/TheE7Player/SteamCMDLauncher/tutorial/C.png)
+
+Once you press "View" button on the `Server Card`, you'll be presented with the following window:
+
+![](https://raw.githubusercontent.com/wiki/TheE7Player/SteamCMDLauncher/tutorial/D.png)
+
+- 1 - Return Back Button
+  
+  - This button simply returns you back to the main screen
+  
+  - Closing the dialog will also return you back to the main screen
+
+- 2 - Server Alias TextBox
+  
+  - This will allow you to name the `Server Card`
+  
+  - Resetting the alias is no available at this time
+
+- 3 - Delete Server Reference
+  
+  - This remove button lets you remove the server information, this doesn't delete the files if so.
+  
+  - > Due to security and reability, the program is not premitted to perform delete operations on server objects.
+
+- 4 - Server Settings Box
+  
+  - This contains all the controls you can change, its read from `resources` folder near the executable path
+
+- 5 - Server Status Button
+  
+  - This shows you the status of server, and once stopped how long in minutes it lasted
+  
+  - > Cannot perform reading actions to steamcmd due to how it buffers the status of the server - Look at Limitations section in the Wiki.
+
+- 6 - Start/Stop Server Button
+  
+  - This toggle button starts and stops the server
+  
+  - This will only work if there are no fields that are left blank (that are required)
+
+- 7 - Validate Server Button
+  
+  - This performs an update and validate files operation on the files on the server. Do this if you have issues with the server.
+
+- 8 - Update Server Button
+  
+  - This updates the files in the server if the server states your running an older version of files - note that it can break. This is faster than Validation but can lead to more problems in most cases.
+
+- 9 - Save Settings Button
+  
+  - This button asks for you the name the configuartion file and stores it safely in the `configs` file near the executable path. Any fields that contain sensastive information will be encrypted by default. Only the machine that creates the configuration will be able to decrypt the file without issues.
+
+- 10 - Load Settings Button
+  
+  - If you have saved a config before, you can easily load in the configuartion from the already provided `configs` folder, or anywhere else if you have moved it since creating the file.
+
+***
+
+Remember this guide is based on Alpha 0.1, if out of date please contain me as soon as possible.
