@@ -77,7 +77,7 @@ The interface/contract ensures that the following properties and methods are imp
   
   - It is important that each dynamic control can access its meta-data which is stored into the GSC object - Look into `ISettingControl` to see what default values are _also_ required.
 
-- `Control` : `GetCmponent()`
+- `Control` : `GetComponent()`
   
   - A function which returns a `Control` type - just like `TextBox`, `CheckBox`, `StackPanel` etc - to show to the UI - used from GSM (GameSettingManager) to construct each object to display
 
