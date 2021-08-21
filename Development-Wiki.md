@@ -1,6 +1,6 @@
 ## Developement Wiki
 
-__Guide is accurate as of update: Alpha v0.3_
+__Guide is accurate as of update: Alpha v0.3__
 
 > It is recommend to use `LiteDB Studio` to look at the `data.db` encase of a fault in the database, you can install the program [here](https://github.com/mbdavid/LiteDB.Studio).
 
