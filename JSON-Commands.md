@@ -4,7 +4,7 @@
 
 # General Structure
 
-SteamCMDLauncher relies on JSON files to let the user set commands or settings to modify their server needs. There are 2 files that must be added before they can be added offically:
+SteamCMDLauncher relies on JSON files to let the user set commands or settings to modify their server needs. There are 2 files that must be added before they can be added officially:
 
 - The Game Settings file (game_setting_`game_appid`.json)
 
@@ -14,11 +14,11 @@ SteamCMDLauncher relies on JSON files to let the user set commands or settings t
 
 # Schema
 
-There is no fixed schema required for the files, but ideally the file structure should be straight-forward with consistent namings for each dynamic entity available.
+There is no fixed schema required for the files, but ideally the file structure should be straight-forward with consistent naming's for each dynamic entity available.
 
 Ideally the JSON Game Setting file should contain the following keys:
 
-- `setup` key (Not nesserary but if the application requires arguments, best to implement it into the json)
+- `setup` key (Not necessary but if the application requires arguments, best to implement it into the json)
 
 - At least 1 or more tabs with Localisation support (prefixed with `#` in front)
 
@@ -44,7 +44,7 @@ For `Setup` contains the following children-keys:
 
 - `precommands` - Any arguments used at the start of the program, this will save the user for using it/remembering to do so.
 
-- `server_join_command` - Use ideally, this shows a dialog to save the connection command to the users clipboard, without this, an unexperienced user configurating the server may have difficults to access their server.
+- `server_join_command` - Use ideally, this shows a dialog to save the connection command to the users clipboard, without this, an unexperienced user configurating the server may have difficulties to access their server.
 
 The `Setup` keys have some certain `parse-keywords` to make configuring easier:
 
@@ -117,7 +117,7 @@ Notice that `Server-Port` contains a key value called `tag` with value `PORT`, `
 
 From the `CS:GO` config example above, you can toggle the enable state of a tab based on what files or folders are available.
 
-In this case, this `SourceMod` tab will only be enabled if the users have the following files () in a string array). If the user doesn't have these files, the tab will not be accessable to the user.
+In this case, this `SourceMod` tab will only be enabled if the users have the following files () in a string array). If the user doesn't have these files, the tab will not be accessible to the user.
 
 The example makes usage of folder finding and file finding to validate if they have it installed or not.
 
@@ -127,7 +127,7 @@ As of version 0.5, there are 4 controls available:
 
 - `GSInput` - A TextBox field, used for settings that require custom text or naming
 
-- `GSPass` - A Password-Protected field to senstivie information. The program when saving will encrypt the value based on `UUID` of the computer its saved from. This control if stated (`can_leave_blank` will need to be assigned to `true`) will make the control be able to generate passwords for the user.
+- `GSPass` - A Password-Protected field to sensitive information. The program when saving will encrypt the value based on `UUID` of the computer its saved from. This control if stated (`can_leave_blank` will need to be assigned to `true`) will make the control be able to generate passwords for the user.
 
 - `GSCombo` - A ComboBox control which allows a force-collection of options to make, this isn't restricted to just strings (can be used with number ranges). This control has abilities such as reading files from a server folder with a certain file extension.
 
@@ -162,7 +162,7 @@ Here is a table of which default controls each entity can operate with:
 > 
 > `"returns": "disable, _"` - Value is `"disable"` if `checkbox` is `not checked`, else its ignored and not included.
 
-## Spefific Keys to Controls
+## Specific Keys to Controls
 
 Certain controls contain more functionality than others due to its nature or goal.
 
@@ -261,7 +261,7 @@ The example above (`"combo-target": "\\csgo\\maps;*.bsp"`) instructs the program
 
 > Note: For now, this process isn't recursive, so it will read what files are not in folders.
 
-To instruct it to read folder names, we dont include the file filter section:
+To instruct it to read folder names, we don't include the file filter section:
 
 ```json
 "Server_Gamemode": {
@@ -277,11 +277,11 @@ To instruct it to read folder names, we dont include the file filter section:
 }
 ```
 
-This example uses `Garry's Mod` to read the gamemode folders. This lets the program see what gamemodes the user can run based on the folders available.
+This example uses `Garry's Mod` to read the game mode folders. This lets the program see what game modes the user can run based on the folders available.
 
 Remember to include the `;` as its the delimiter, even if you don't use the file filter.
 
-`combo-strict` can be used to force certain values for the user to pick, these are usally `key-pairs`:
+`combo-strict` can be used to force certain values for the user to pick, these are usually `key-pairs`:
 
 ```json
 "Server_GameMode": {
@@ -303,7 +303,7 @@ Remember to include the `;` as its the delimiter, even if you don't use the file
 },
 ```
 
-Notice `combo-strict` is used with `CS:GO` config with pre-configured arguments to make the user has easier control over the gamemode for the server.
+Notice `combo-strict` is used with `CS:GO` config with pre-configured arguments to make the user has easier control over the game mode for the server.
 
 Each key will be the visual representation of the value, which will be used once the user runs the server.
 
