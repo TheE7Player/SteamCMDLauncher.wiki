@@ -22,7 +22,7 @@ Ideally the JSON Game Setting file should contain the following keys:
 
 - At least 1 or more tabs with Localisation support (prefixed with `#` in front)
 
-## Part A: `Setup` Key
+# Part A: `Setup` Key
 
 If required, the first key pair group should be the `Setup`:
 
