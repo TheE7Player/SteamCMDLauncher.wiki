@@ -35,7 +35,7 @@ If required, the first key pair group should be the `Setup`:
         "target": "srcds.exe",
         "precommands": "-console -game garrysmod +clientport 27006 +r_hunkalloclightmaps 0 -ip $IP4",
         "server_join_command": "connect $IP;password $P;"
-    },
+},
 ```
 
 For `Setup` contains the following children-keys:
