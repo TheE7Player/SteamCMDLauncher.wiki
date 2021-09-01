@@ -212,7 +212,7 @@ This example from `CS:GO` config file shows how you can perform an write operati
 
 If control has the ability to be left blank, the file will not be overwritten, only if it contains a value.
 
-#### `GSCombo`
+### `GSCombo`
 
 This control has access to I/O operations, as well as functioning as a number range box.
 
@@ -309,7 +309,7 @@ Each key will be the visual representation of the value, which will be used once
 
 > Note: Be careful, the example above doesn't contain the prefix, as this is done with `command_prefix`, any command afterwards needs it applied manually
 
-#### `GSCheck`
+### `GSCheck`
 
 ```json
 "Server_Vac": {
