@@ -1,6 +1,6 @@
 ## Developement Wiki
 
-__Guide is accurate as of update: Alpha v0.3__
+__Guide is accurate as of update: Alpha v0.5.1__
 
 > It is recommend to use `LiteDB Studio` to look at the `data.db` encase of a fault in the database, you can install the program [here](https://github.com/mbdavid/LiteDB.Studio).
 
@@ -8,6 +8,7 @@ __Guide is accurate as of update: Alpha v0.3__
 
 ### Sections
 
+* [Debugging](#debugging)
 * [Components](#components)
   * [ISettingConstruct](#depth-look-into-isettingconstruct-interface)
   * [ISettingControl](#depth-look-into-isettingcontrol-interface)
@@ -16,6 +17,50 @@ __Guide is accurate as of update: Alpha v0.3__
   * [Creating Configuration File](#creating-configuration-file)
   * [Creating Configuration File Language](#creating-configuration-file-language)
 * [Notes](#notes)
+
+# Debugging
+
+The program makes usage of a `vlang` script to get each files `SHA-256 checksums`. This makes the process easier to manage as its now automated to get the latest checksums for each release.
+
+`vlang` is required to be linked from `symlink` (windows) to ensure no problems while building. Environment Path to the `v.exe` is also recommened.
+
+
+
+The program uses 7z to package all the files, its best as well to put the path into Enironmental Path Variables as well, but this is not needed if your not planning to distribute it (Please notify if you distributing the project into your own version).
+
+
+
+Here is the batch (`.bat`) file to generate the `.rar` automatically:
+
+```batch
+@echo off
+ECHO Please state the version.
+set /p verson=Version:
+
+7z a -t7z -mx9 steamcmd_alpha_"%verson%".rar -xr!logs -xr!stderr -x!data.db -x!*.pdb -x!*.bat -xr!.due_update -xr!.update_check
+```
+
+The file does:
+
+- Gets input (`set /p`) to get what version of the program to store
+
+- Then it archives it at maxinum compression (`-mx9`)
+
+- Names the file (`steamcmd_alpha_"%verson%"`)
+
+- Recursivly ignores all files from `/logs` (`-xr!logs`)
+
+- Recursivly ignores all files from `/stderr` (`-xr!stderr`)
+
+- Ignores the `data.db` file (`-x!data.db`)
+
+- Ignores the `pdb` file (`-x!*.pdb`)
+
+- Ignores any bat files (`-x!*.bat`)
+
+- Recursivly ignore private/hidden files for being included (`-xr!.due_update -xr!.update_c`)
+
+
 
 # Components
 
@@ -31,16 +76,17 @@ When viewing the project in VS2019 (or any other IDE), you'll see 2 namespaces/f
 
 Contains:
 
-| File                     | Goal/Logic                                                                     |
-| ------------------------ | ------------------------------------------------------------------------------ |
-| Encryption.cs            | To encrypt/decrypt sensitive information                                       |
-| Extensions.cs            | Extensions hooked (added) to other data types                                  |
-| GameSettingManager.cs    | Main manager controller to handle dynamic controls                             |
-| ServerAliasValidation.cs | Used for TextBox Validation - Designed for `ServerView.xaml`                   |
-| SteamCMD.cs              | Handles the logic to run, install or update game using `steamcmd.exe`          |
-| Config.cs                | Handles the overall logic of `Caching` and storing to the `Database`           |
-| AutoFlushQueue.cs        | Queue with set max items which dequeues when timelimit is hit                  |
-| Struct/ServerCardInfo    | Struct which holds information for generating the `Server Card` `UI Component` |
+| File                     | Goal/Logic                                                                                                                    |
+| ------------------------ | ----------------------------------------------------------------------------------------------------------------------------- |
+| Encryption.cs            | To encrypt/decrypt sensitive information                                                                                      |
+| Extensions.cs            | Extensions hooked (added) to other data types                                                                                 |
+| GameSettingManager.cs    | Main manager controller to handle dynamic controls                                                                            |
+| ServerAliasValidation.cs | Used for TextBox Validation - Designed for `ServerView.xaml`                                                                  |
+| SteamCMD.cs              | Handles the logic to run, install or update game using `steamcmd.exe`                                                         |
+| Config.cs                | Handles the overall logic of `Caching` and storing to the `Database`                                                          |
+| AutoFlushQueue.cs        | Queue with set max items which dequeues when timelimit is hit                                                                 |
+| Struct/ServerCardInfo.cs | Struct which holds information for generating the `Server Card` `UI Component`                                                |
+| EventHooks.cs            | Handles global events to hook onto to take control over what events are hooked too. (Prevents lots of unwanted subscriptions) |
 
 ### UIComponents Folder
 
@@ -162,6 +208,8 @@ As of `Alpha 0.3`, the program contains 6 (5) views:
 # Configurations
 
 ## Creating Configuration File
+
+> These JSON events are accurate as of `0.3` under, up to date version is [here](https://github.com/TheE7Player/SteamCMDLauncher/wiki/JSON-Commands).
 
 In order to support a game, its important to follow the structure provided to avoid any issues.
 
