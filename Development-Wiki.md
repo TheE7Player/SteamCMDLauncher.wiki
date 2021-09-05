@@ -22,7 +22,7 @@ __Guide is accurate as of update: Alpha v0.5.1__
 
 The program makes usage of a `vlang` script to get each files `SHA-256 checksums`. This makes the process easier to manage as its now automated to get the latest checksums for each release.
 
-`vlang` is required to be linked from `symlink` (windows) to ensure no problems while building. Environment Path to the `v.exe` is also recommened.
+`vlang` is required to be linked from `symlink` (windows) to ensure no problems while building. Environment Path to the `v.exe` is also recommended.
 
 
 
@@ -35,22 +35,22 @@ Here is the batch (`.bat`) file to generate the `.rar` automatically:
 ```batch
 @echo off
 ECHO Please state the version.
-set /p verson=Version:
+set /p version=Version:
 
-7z a -t7z -mx9 steamcmd_alpha_"%verson%".rar -xr!logs -xr!stderr -x!data.db -x!*.pdb -x!*.bat -xr!.due_update -xr!.update_check
+7z a -t7z -mx9 steamcmd_alpha_"%version%".rar -xr!logs -xr!stderr -x!data.db -x!*.pdb -x!*.bat -xr!.due_update -xr!.update_check
 ```
 
 The file does:
 
 - Gets input (`set /p`) to get what version of the program to store
 
-- Then it archives it at maxinum compression (`-mx9`)
+- Then it archives it at maximum compression (`-mx9`)
 
-- Names the file (`steamcmd_alpha_"%verson%"`)
+- Names the file (`steamcmd_alpha_"%version%.rar"`)
 
-- Recursivly ignores all files from `/logs` (`-xr!logs`)
+- Recursively ignores all files from `/logs` (`-xr!logs`)
 
-- Recursivly ignores all files from `/stderr` (`-xr!stderr`)
+- Recursively ignores all files from `/stderr` (`-xr!stderr`)
 
 - Ignores the `data.db` file (`-x!data.db`)
 
@@ -58,7 +58,7 @@ The file does:
 
 - Ignores any bat files (`-x!*.bat`)
 
-- Recursivly ignore private/hidden files for being included (`-xr!.due_update -xr!.update_c`)
+- Recursively ignore private/hidden files for being included (`-xr!.due_update -xr!.update_c`)
 
 
 
