@@ -24,11 +24,7 @@ The program makes usage of a `vlang` script to get each files `SHA-256 checksums
 
 `vlang` is required to be linked from `symlink` (windows) to ensure no problems while building. Environment Path to the `v.exe` is also recommended.
 
-
-
 The program uses 7z to package all the files, its best as well to put the path into Enironmental Path Variables as well, but this is not needed if your not planning to distribute it (Please notify if you distributing the project into your own version).
-
-
 
 Here is the batch (`.bat`) file to generate the `.rar` automatically:
 
@@ -60,8 +56,6 @@ The file does:
 
 - Recursively ignore private/hidden files for being included (`-xr!.due_update -xr!.update_c`)
 
-
-
 # Components
 
 The program is built *loosely*, a little bit of **MVVM** and **Standardised layouts**.
@@ -85,8 +79,19 @@ Contains:
 | SteamCMD.cs              | Handles the logic to run, install or update game using `steamcmd.exe`                                                         |
 | Config.cs                | Handles the overall logic of `Caching` and storing to the `Database`                                                          |
 | AutoFlushQueue.cs        | Queue with set max items which dequeues when timelimit is hit                                                                 |
-| Struct/ServerCardInfo.cs | Struct which holds information for generating the `Server Card` `UI Component`                                                |
 | EventHooks.cs            | Handles global events to hook onto to take control over what events are hooked too. (Prevents lots of unwanted subscriptions) |
+
+#### Struct Folder
+
+The `Struct` folder contains smaller purpose `struct` or `classes`:
+
+| File                | Goal/Logic                                                                                                        |
+| ------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| ServerCardInfo.cs   | Struct which holds information for generating the `Server Card` `UI Component`                                    |
+| ServerLog.cs        | Struct which holds the selected servers information (Type, Date and Action) as DOD (`Data-Oriented Design`) style |
+| ServerLogBinding.cs | Holds how the information will be displayed to the user to show the information (Binded to a `DataGrid`)          |
+
+
 
 ### UIComponents Folder
 
